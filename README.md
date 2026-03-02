@@ -17,10 +17,10 @@ This project is a **Hardware-in-the-Loop (HITL)** simulation designed to replica
 ## 📸 Screenshots
 
 ### Ground Control Station (GCS)
-![GCS Interface](screenshots/gcs.png)
+<img src="screenshots/gcs.png" width="600" alt="GCS Interface">
 
 ### UAV Agent (Drone View)
-![Drone Interface](screenshots/drone.jpeg)
+<img src="screenshots/drone.jpeg" width="300" alt="Drone Interface">
 
 ## 🛠️ Installation
 
