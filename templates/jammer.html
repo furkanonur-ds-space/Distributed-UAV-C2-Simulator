@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JAMMER V1</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <style>
+        body { background-color: #111; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        button {
+            width: 250px; height: 250px; border-radius: 50%; font-size: 24px; font-weight: bold; border: 10px solid #500;
+            background-color: #a00; color: white; cursor: pointer; box-shadow: 0 0 50px red;
+        }
+        button:active { background-color: #f00; transform: scale(0.95); }
+        .active { background-color: #f00; animation: pulse 0.5s infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 20px red; } 50% { box-shadow: 0 0 80px red; } }
+    </style>
+</head>
+<body>
+    <button id="btn" onclick="toggle()">ACTIVATE<br>JAMMER</button>
+    <script>
+        const socket = io();
+        let active = false;
+        function toggle() {
+            active = !active;
+            const btn = document.getElementById('btn');
+            if(active) { btn.classList.add('active'); btn.innerHTML = "JAMMING<br>ACTIVE"; }
+            else { btn.classList.remove('active'); btn.innerHTML = "ACTIVATE<br>JAMMER"; }
+            socket.emit('toggle_jammer', {active: active});
+        }
+    </script>
+</body>
+</html>

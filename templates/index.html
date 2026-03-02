@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>C2 System Connectivity Test</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    
+    <style>
+        body { 
+            background-color: #1a1a1a; 
+            color: #00ff00; 
+            font-family: 'Courier New', Courier, monospace; 
+            text-align: center; 
+            margin-top: 50px; 
+        }
+        .status-box { 
+            border: 2px solid #00ff00; 
+            padding: 20px; 
+            display: inline-block;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="status-box">
+        <h2>System Status</h2>
+        <p id="status-message">Connecting to Server...</p>
+    </div>
+
+    <script type="text/javascript">
+        // 1. Initialize the Socket connection
+        // It automatically tries to connect to the server that served this page.
+        const socket = io();
+
+        // 2. Event Listener: Successful Connection
+        socket.on('connect', () => {
+            console.log("DEBUG: Connected to server successfully.");
+            document.getElementById('status-message').innerText = "ONLINE: Connected ✅";
+            document.getElementById('status-message').style.color = "#00ff00"; // Green
+        });
+
+        // 3. Event Listener: Disconnection
+        socket.on('disconnect', () => {
+            console.log("DEBUG: Disconnected from server.");
+            document.getElementById('status-message').innerText = "OFFLINE: Disconnected ❌";
+            document.getElementById('status-message').style.color = "red"; // Red
+        });
+    </script>
+</body>
+</html>

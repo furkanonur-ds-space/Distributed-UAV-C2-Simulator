@@ -1,0 +1,36 @@
+# 🚁 Distributed UAV Command & Control (C2) System (V1)
+
+**Version 1.0 - MVP Release**
+
+This project is a **Hardware-in-the-Loop (HITL)** simulation designed to replicate a real-world drone operation environment. It establishes a low-latency communication backbone between a **Ground Control Station (GCS)**, an **Autonomous UAV**, and an **Electronic Warfare (Jammer)** unit using distributed nodes over a local network.
+
+## 🌟 Key Features
+
+* **Real-Time Telemetry & Video:** Full-duplex communication using **WebSockets** (Socket.IO).
+* **Distributed Architecture:**
+    * **Node 1 (GCS):** Desktop-based Retro Pixel Dashboard.
+    * **Node 2 (UAV):** Mobile-based agent with Pixel Art visual feedback.
+    * **Node 3 (Jammer):** Electronic Warfare unit capable of signal jamming simulation.
+* **Electronic Warfare:** Simulates signal noise and packet loss via a "Jammer" switch.
+* **Secure Tunneling:** Compatible with **Ngrok** for external access.
+
+## 📸 Screenshots
+
+### Ground Control Station (GCS)
+![GCS Interface](screenshots/gcs.png)
+
+### UAV Agent (Drone View)
+![Drone Interface](screenshots/drone.jpeg)
+
+## 🛠️ Installation
+
+1. Clone the repository.
+2. Create a virtual environment: `python -m venv .venv`
+3. Install dependencies: `pip install -r requirements.txt`
+4. Run the server: `python app.py`
+
+## 🚀 Roadmap
+
+* **V1 (Current):** Basic Telemetry, Video Streaming, Hardcoded Jamming.
+* **V2 (Upcoming):** AI-based Signal Reconstruction using PyTorch to fix jammed signals.
+* **V3 (Future):** "Genesis" Swarm Intelligence integration for autonomous pathfinding.
